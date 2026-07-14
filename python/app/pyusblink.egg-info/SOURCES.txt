@@ -1,0 +1,13 @@
+LICENSE
+MANIFEST.in
+setup.py
+app/pyusblink/__init__.py
+app/pyusblink.egg-info/PKG-INFO
+app/pyusblink.egg-info/SOURCES.txt
+app/pyusblink.egg-info/dependency_links.txt
+app/pyusblink.egg-info/requires.txt
+app/pyusblink.egg-info/top_level.txt
+app/pyusblink/cpp/libdatalink.so
+app/pyusblink/cpp/libusblink.so
+app/pyusblink/src/__init__.py
+app/pyusblink/src/usblink.py

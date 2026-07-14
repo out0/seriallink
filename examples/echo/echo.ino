@@ -1,36 +1,37 @@
 
 #include "arduino_usblink.h"
 
-USBLink link;
+USBLink ulink;
+
 
 void setup()
 {
-    pinMode(LED_BUILTIN, OUTPUT);
-    link.initialize();
+    //pinMode(LED_BUILTIN, OUTPUT);
+    ulink.initialize();
 }
 
 void loop()
 {
-    link.loop();
-    if (link.bus_ready())
-        digitalWrite(LED_BUILTIN, HIGH);
-    else
-    {
-        digitalWrite(LED_BUILTIN, LOW);
-        return;
-    }
+    ulink.loop();
+    // if (ulink.bus_ready())
+    //     digitalWrite(LED_BUILTIN, HIGH);
+    // else
+    // {
+    //     digitalWrite(LED_BUILTIN, LOW);
+    //     return;
+    // }
 
-    uint8_t size = link.rcv_size();
+    uint8_t size = ulink.rcv_size();
     if (size == 0)
         return;
 
     for (uint8_t i = 0; i < size; i++)
     {
-        uint8_t ch = link.read(i);
+        uint8_t ch = ulink.read(i);
         if (ch < 0)
             break;
-        link.write(ch);
+        ulink.write(ch);
     }
 
-    link.rcv_data_finish_read();
+    ulink.rcv_data_finish_read();
 }

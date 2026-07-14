@@ -1,5 +1,5 @@
 #define BUFFER_SIZE 64
-
+#include <stdint-gcc.h>
 
 class LinuxUSBLink
 {
